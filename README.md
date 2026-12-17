@@ -6,7 +6,13 @@
 - 教材の追加、削除、表示名、説明文、公開方針、制作状況は `materials.yml` を編集します。
 - `index.md` の `<!-- AUTO:START -->` から `<!-- AUTO:END -->` までは、GitHub Actions が書き換えます。区間は2つあり、教材カードと最近の更新です。
 - 冒頭の案内文は `_layouts/default.html`、公開範囲の説明とポートフォリオ参考資料と末尾の連絡先は `index.md` にあります。
-- ワークフロー「Update materials index」は毎日 06:00 と 18:00（JST）に動き、手動でも実行できます。`index.md` に差分があるときだけ commit します。取得に失敗した場合は commit しません。
+- ワークフロー「Update materials index」は毎時 07 分・37 分（日本時間、30分間隔）に動き、手動でも実行できます。`index.md` に差分があるときだけ commit します。取得に失敗した場合は commit しません。
+
+## 公開と再実行
+
+GitHub Pages の公開元は Deploy from a branch の main / (root) を使用します。設定が異なる場合は自動更新を停止します。起動時刻は混雑時に遅れる場合があります。
+
+自動Push後に Pages のビルドを要求し、対象のコミットが built になったことを確認します。公開に失敗した場合は Actions の「Update materials index」を main で手動実行してください。手動実行では差分がなくても再公開を要求します。定期実行では差分がないときは公開を省略します。
 
 ## MATERIALS_READ_TOKEN の登録
 
