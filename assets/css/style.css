@@ -1,0 +1,220 @@
+/*
+Program Name: style.css
+Language: CSS
+Function: Navy card layout for the materials guide page.
+Created: 2026-12-17
+Last Updated: 2026-12-17
+Author: oikawa@sendai
+AI: Cursor
+Memo: Colors follow the confirmed specification. Two columns collapse to one at 700px.
+*/
+
+:root {
+  --bg: #0a2a4d;
+  --card: #0e3460;
+  --line: #1d4a7a;
+  --text: #e7eef6;
+  --muted: #b7c9dc;
+  --label: #93aec8;
+  --title: #f4f8fc;
+  --link: #c5e2ff;
+  --header-top: #1a629e;
+  --header-mid: #0f4478;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 2.4rem));
+  margin: 0 auto;
+}
+
+.site-header {
+  background: linear-gradient(180deg, var(--header-top) 0%, var(--header-mid) 62%, var(--bg) 100%);
+  padding: 2.8rem 0 1.4rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #d5e6f6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.site-header h1 {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--title);
+  font-size: 2.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  max-width: 42rem;
+  color: #e8f1fa;
+}
+
+main {
+  padding-bottom: 3rem;
+}
+
+main h2 {
+  margin: 2.3rem 0 0.75rem;
+  color: var(--title);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+main p {
+  margin: 0.4rem 0;
+}
+
+main a {
+  color: var(--link);
+}
+
+main a:hover {
+  color: #ffffff;
+}
+
+main ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.15rem;
+}
+
+.material-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.15rem 1.2rem 0.7rem;
+}
+
+.material-title {
+  margin: 0 0 0.55rem;
+  color: var(--title);
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
+.material-title a {
+  color: var(--title);
+  text-decoration: none;
+}
+
+.material-title a:hover {
+  text-decoration: underline;
+}
+
+.material-description {
+  margin: 0 0 0.85rem;
+  color: #d5e3f0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.fact-policy {
+  align-items: center;
+}
+
+.fact-label {
+  color: var(--label);
+  font-size: 0.92rem;
+}
+
+.fact-value {
+  color: var(--text);
+}
+
+.badge {
+  display: inline-block;
+  justify-self: end;
+  border-radius: 999px;
+  padding: 0.1rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.badge-limited {
+  background: #ffffff;
+  color: #0a2a4d;
+}
+
+.badge-public {
+  background: #2b6cb0;
+  color: #f3f8ff;
+}
+
+.recent-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.recent-item {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(9rem, 13rem) 1fr;
+  gap: 0.85rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.recent-date {
+  color: var(--muted);
+}
+
+.recent-name {
+  color: #d7ebff;
+  font-weight: 700;
+}
+
+.contact {
+  margin-top: 2.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 700px) {
+  .site-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .material-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-item {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}

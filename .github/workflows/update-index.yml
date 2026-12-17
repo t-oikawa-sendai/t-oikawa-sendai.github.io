@@ -1,0 +1,58 @@
+# Program Name: update-index.yml
+# Language: YAML
+# Function: Refresh index.md twice daily and on manual dispatch.
+# Created: 2026-12-17
+# Last Updated: 2026-12-17
+# Author: oikawa@sendai
+# AI: Cursor
+# Memo: cron は UTC。06:00 JST は前日 21:00 UTC、18:00 JST は 09:00 UTC。失敗時は commit しない。
+
+name: Update materials index
+
+on:
+  schedule:
+    - cron: "0 21,9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-materials-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 't-oikawa-sendai/t-oikawa-sendai.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python -m pip install --disable-pip-version-check "PyYAML==6.0.5"
+
+      - name: Update index.md
+        env:
+          MATERIALS_READ_TOKEN: ${{ secrets.MATERIALS_READ_TOKEN }}
+        run: python scripts/update_index.py
+
+      - name: Commit index.md only when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- index.md
+          if git diff --cached --quiet; then
+            echo "index.md is unchanged."
+            exit 0
+          fi
+          git diff --cached --check
+          git -c user.name='oikawa@sendai' \
+              -c user.email='244720561+t-oikawa-sendai@users.noreply.github.com' \
+              commit -m "docs: update materials index"
+          git push origin HEAD:main

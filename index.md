@@ -3,68 +3,60 @@ layout: default
 title: 教材案内
 ---
 
-![教材案内：チャコールとスレートの大理石調上部バナー](profile-banner-top.svg)
-
-授業や自主学習に使う教材の入口です。教材名を選ぶと、GitHubの教材ページを開きます。
-
----
-
 ## 教材一覧
 
 公開範囲：一般・受講生限定に分けています。
 
 受講生限定を開く場合は、GitHubアカウントでログインしてください。
 
-教材への招待メールが届いているにもかかわらずリンク先にアクセスできない場合は、GitHubのユーザー名を添えて、講師_及川までご連絡ください。
-
-### [AI活用入門（ai-setup-materials-student）](https://github.com/OSLIB21-materials/ai-setup-materials-student)
-
-AIの基礎的な理解と使用する上での注意点の説明、AIの動作を制御するPersonaのサンプルの提供
-
-- **公開方針：** 受講生限定
-- **現在の閲覧状態（2026-10-23確認）：** Private。閲覧には権限が必要です。
-- **教材の更新日・変更概要：** 2026-11-09。受講生向け教材の配布内容を更新しました。
-
----
-
-### [設計文書管理入門](https://github.com/OSLIB21-materials/design-document-templates-student)
-
-設計文書を7文書で整理・管理する教材です。
-
-- **公開方針：** 受講生限定
-- **現在の閲覧状態（2026-10-24確認）：** Private。閲覧には権限が必要です。
-- **教材の更新日・変更概要：** 2026-10-24。配布用RepositoryにREADME、設計7文書のテンプレート、説明3文書を収録しました。
-
----
-
-### [判断特化型AIサンプル（作成中）](https://github.com/t-oikawa-sendai/jev-news-selector)
-
-ニュース記事の指導での有用度や対象レベルを判定する仕組みを設計しています。
-
-- **公開方針：** 一般公開
-- **現在の閲覧状態（2026-10-23確認）：** Public。誰でも閲覧できます。
-- **教材の更新日・変更概要：** 2026-10-24。既存251件のExcelから記事タイトルだけを使い、指導有用度（Score）・対象レベル・カテゴリの3判断を確認する初回試験の設計を追記しました。
-- **制作状況：** 設計段階（Draft）で、実装は未開始です。
-
----
-
-### [DokoTsubu Version3](https://github.com/t-oikawa-sendai/dokoTsubu-platform)
-
-JavaとSpring Bootで、ユーザー登録、ログイン、投稿・検索・編集・削除、Geminiによるコメント生成を学べるWebアプリです。
-
-- **公開方針：** 一般公開
-- **現在の閲覧状態（2026-10-23確認）：** Public。誰でも閲覧できます。
-- **教材の更新日・変更概要：** 2026-10-31。Version 3をVercelへ公開し、画面画像と設計図を更新しました。Version 3の文書整備は完了扱いです。
-
----
-
-### [楽譜リーダー（Prototype）](https://github.com/t-oikawa-sendai/score-reader)
-
-MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツールです。
-
-- **公開方針：** 一般公開
-- **現在の閲覧状態（2026-10-23確認）：** Public。誰でも閲覧できます。
-- **制作状況：** 現行Prototypeのコードは凍結中です。設計文書の検証・更新を継続しています。
+<!-- AUTO:START -->
+<div class="material-grid">
+<article class="material-card">
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/ai-setup-materials-student">AI活用入門</a></h3>
+<p class="material-description">AIの基礎的な理解と使用する上での注意点の説明、AIの動作を制御するPersonaのサンプルの提供</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Private（2026-12-17確認）。閲覧には権限が必要です。</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-16。Sync selected student materials from source main</span></div>
+</article>
+<article class="material-card">
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/design-document-templates-student">設計文書管理入門</a></h3>
+<p class="material-description">設計文書を7文書で整理・管理する教材です。</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Private（2026-12-17確認）。閲覧には権限が必要です。</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。Sync selected student materials from source main</span></div>
+</article>
+<article class="material-card">
+<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/jev-news-selector">判断特化型AIサンプル（作成中）</a></h3>
+<p class="material-description">ニュース記事の指導での有用度や対象レベルを判定する仕組みを設計しています。</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。docs: distribute AGENTS 1.13 Draft</span></div>
+<div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">設計段階（Draft）で、実装は未開始です。</span></div>
+</article>
+<article class="material-card">
+<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/dokoTsubu-platform">DokoTsubu Version3</a></h3>
+<p class="material-description">JavaとSpring Bootで、ユーザー登録、ログイン、投稿・検索・編集・削除、Geminiによるコメント生成を学べるWebアプリです。</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。docs: distribute AGENTS 1.13 Draft</span></div>
+</article>
+<article class="material-card">
+<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/score-reader">楽譜リーダー（Prototype）</a></h3>
+<p class="material-description">MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツールです。</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-11-01。Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></div>
+<div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">現行Prototypeのコードは凍結中です。設計文書の検証・更新を継続しています。</span></div>
+</article>
+<article class="material-card">
+<h3 class="material-title">責務分離AI運用アーキテクチャ（SRA）</h3>
+<p class="material-description">AIごとに責務を分離し、管理文書と引き継ぎで運用する設計と実例を、学習用に一般化したサンプルです。</p>
+<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
+<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">配布用リポジトリを準備中です</span></div>
+<div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">現在作成中です</span></div>
+</article>
+</div>
+<!-- AUTO:END -->
 
 ## ポートフォリオ参考資料
 
@@ -75,12 +67,14 @@ MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツー
 
 生徒に関係する教材・案内の更新を、新しい順に掲載しています。日付は元の教材・文書の更新日です。
 
-| 更新日 | 教材 | 変更概要 |
-|---|---|---|
-| 2026-11-09 | AI活用入門 | 不要な質問・再確認の抑制、重複調査・重複検証の禁止、Version統一、Approvedに更新 |
-| 2026-11-07 | AI活用入門 | 受講生向け教材の配布内容を更新しました。 |
-| 2026-11-02 | AI活用入門 | 生徒用マニュアルを操作順に再構成し、招待承諾から教材閲覧までの手順と図解を整理しました。個人コピーは任意で、教材更新は自動反映されないことも明記しています。 |
-| 2026-10-31 | DokoTsubu Version3 | Version 3をVercelへ公開し、画面画像と設計図を更新しました。Version 3の文書整備は完了扱いです。 |
-| 2026-10-29 | AI活用入門 | 生徒用手順書を改訂。招待期限（7日間）、任意の個人コピー作成、Persona更新時の再取得を明記しました。 |
+<!-- AUTO:START -->
+<ul class="recent-list">
+<li class="recent-item"><span class="recent-date">2026-12-16</span><span class="recent-name">AI活用入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
+<li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">設計文書管理入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
+<li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">判断特化型AIサンプル（作成中）</span><span class="recent-summary">docs: distribute AGENTS 1.13 Draft</span></li>
+<li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">DokoTsubu Version3</span><span class="recent-summary">docs: distribute AGENTS 1.13 Draft</span></li>
+<li class="recent-item"><span class="recent-date">2026-11-01</span><span class="recent-name">楽譜リーダー（Prototype）</span><span class="recent-summary">Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></li>
+</ul>
+<!-- AUTO:END -->
 
-![チャコールとスレートの大理石調下部バナー](profile-banner-bottom.svg)
+<p class="contact">教材への招待メールが届いているにもかかわらずリンク先にアクセスできない場合は、GitHubのユーザー名を添えて、講師_及川までご連絡ください。</p>

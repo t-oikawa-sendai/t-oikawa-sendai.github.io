@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Program Name: default.html
+Language: HTML
+Function: Jekyll layout for the navy materials guide page.
+Created: 2026-12-17
+Last Updated: 2026-12-17
+Author: oikawa@sendai
+AI: Cursor
+Memo: Header copy is the current introduction, kept outside the AUTO regions of index.md.
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} | {{ site.description }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">TEACHING MATERIALS</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lead">授業や自主学習に使う教材の入口です。教材名を選ぶと、GitHubの教材ページを開きます。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+</body>
+</html>
