@@ -60,7 +60,7 @@ title: 教材案内
 
 ## ポートフォリオ参考資料
 
-- [PF用READMEに必要な6つの要件](https://tar-beryl-a37.notion.site/PF-README-6-3ea23fed327480368814ceb00c30a20e)
+- [PF用READMEに必要な6つの要件](https://nonstop-dust-50c.notion.site/PF-README-6-41b6c2f949ca8077a9a4dbd12410d9cf)
 - [ポートフォリオ作成ガイド（参考）](https://tar-beryl-a37.notion.site/3e623fed327480f3a623ccc49e147165)
 
 ## 最近の更新（直近5件）
