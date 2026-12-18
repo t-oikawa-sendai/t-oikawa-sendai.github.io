@@ -3,7 +3,7 @@
 # Language: Python 3
 # Function: Rewrite the AUTO regions of index.md from materials.yml and the GitHub API.
 # Created: 2026-12-17
-# Last Updated: 2026-12-17
+# Last Updated: 2026-12-18
 # Author: oikawa@sendai
 # AI: Cursor
 # Memo: 取得に失敗した場合は index.md を書き換えない。非公開教材の読み取りは MATERIALS_READ_TOKEN だけを使う。
@@ -28,8 +28,7 @@ JST = ZoneInfo("Asia/Tokyo")
 ROOT = Path(__file__).resolve().parent.parent
 REPO_NAME = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 REGION = re.compile(r"<!-- AUTO:START -->\n(.*?)<!-- AUTO:END -->", re.DOTALL)
-POLICIES = {"受講生限定", "一般公開"}
-PREPARING = "配布用リポジトリを準備中です"
+LEVELS = {1, 2, 3}
 API_ROOT = "https://api.github.com"
 
 
@@ -42,6 +41,13 @@ def require_text(item, key, index):
     if not isinstance(value, str) or not value.strip():
         raise UpdateError(f"materials.yml: item {index} needs a non-empty {key}")
     return value.strip()
+
+
+def require_level(item, index):
+    value = item.get("level")
+    if type(value) is not int or value not in LEVELS:
+        raise UpdateError(f"materials.yml: item {index} level must be an integer 1, 2, or 3")
+    return value
 
 
 def optional_text(item, key, index):
@@ -67,9 +73,7 @@ def load_materials(path):
         if not isinstance(item, dict):
             raise UpdateError(f"materials.yml: item {index} must be a mapping")
         name = require_text(item, "name", index)
-        policy = require_text(item, "visibility_policy", index)
-        if policy not in POLICIES:
-            raise UpdateError(f"materials.yml: item {index} has an unknown visibility_policy")
+        level = require_level(item, index)
         repository = optional_text(item, "repository", index)
         if repository and not REPO_NAME.fullmatch(repository):
             raise UpdateError(f"materials.yml: item {index} repository must be owner/name")
@@ -84,7 +88,7 @@ def load_materials(path):
             {
                 "name": name,
                 "repository": repository,
-                "visibility_policy": policy,
+                "level": level,
                 "description": optional_text(item, "description", index),
                 "status": optional_text(item, "status", index),
             }
@@ -138,19 +142,18 @@ def repo_path(repository):
     return "/" + urllib.parse.quote(owner) + "/" + urllib.parse.quote(name)
 
 
-def fetch_material(material, token, checked_on):
+def fetch_material(material, token):
     record = dict(material)
     record["commit_at"] = None
     record["summary"] = ""
     record["pushed_on"] = ""
     if not material["repository"]:
-        record["availability"] = PREPARING
         return record
     base = "/repos" + repo_path(material["repository"])
     repo = github_json(base, token)
     commits = github_json(base + "/commits?per_page=1", token)
-    if not isinstance(repo, dict) or not isinstance(repo.get("private"), bool):
-        raise UpdateError(f"{material['repository']}: repository payload has no private flag")
+    if not isinstance(repo, dict):
+        raise UpdateError(f"{material['repository']}: repository payload is incomplete")
     if not isinstance(commits, list) or not commits:
         raise UpdateError(f"{material['repository']}: no commits")
     commit = commits[0]
@@ -161,12 +164,6 @@ def fetch_material(material, token, checked_on):
         raise UpdateError(f"{material['repository']}: commit payload is incomplete") from error
     if not isinstance(message, str) or not message.splitlines() or not message.splitlines()[0].strip():
         raise UpdateError(f"{material['repository']}: latest commit subject is empty")
-    state = "Private" if repo["private"] else "Public"
-    if repo["private"]:
-        access = "閲覧には権限が必要です。"
-    else:
-        access = "誰でも閲覧できます。"
-    record["availability"] = f"{state}（{checked_on}確認）。{access}"
     record["pushed_on"] = parse_github_time(repo.get("pushed_at"), material["repository"]).date().isoformat()
     record["summary"] = message.splitlines()[0].strip()
     record["commit_at"] = parse_github_time(committed, material["repository"])
@@ -184,26 +181,25 @@ def fact(label, value):
 
 def render_cards(records):
     cards = []
-    for record in records:
+    for record in sorted(records, key=lambda record: record["level"]):
+        level = record["level"]
         name = html.escape(record["name"])
         if record["repository"]:
             href = html.escape(f"https://github.com/{record['repository']}", quote=True)
-            title = f'<h3 class="material-title"><a href="{href}">{name}</a></h3>'
+            title = f'<a href="{href}">{name}</a>'
         else:
-            title = f'<h3 class="material-title">{name}</h3>'
-        lines = ["<article class=\"material-card\">", title]
+            title = name
+        lines = [
+            f'<article class="material-card material-card--level-{level}">',
+            '<div class="material-heading">',
+            f'<h3 class="material-title">{title}</h3>',
+            f'<span class="level-badge level-badge--{level}">Level {level}</span>',
+            "</div>",
+        ]
         if record["description"]:
             lines.append(
                 f'<p class="material-description">{html.escape(record["description"])}</p>'
             )
-        badge = "badge-limited" if record["visibility_policy"] == "受講生限定" else "badge-public"
-        lines.append(
-            '<div class="fact fact-policy">'
-            '<span class="fact-label">公開方針</span>'
-            f'<span class="badge {badge}">{html.escape(record["visibility_policy"])}</span>'
-            "</div>"
-        )
-        lines.append(fact("閲覧状態", record["availability"]))
         if record["summary"]:
             lines.append(fact("更新", f'{record["pushed_on"]}。{record["summary"]}'))
         if record["status"]:
@@ -282,7 +278,7 @@ def main():
     if any(material["repository"] for material in materials) and not token:
         raise UpdateError("MATERIALS_READ_TOKEN is not set")
     checked_on = datetime.now(JST).date().isoformat()
-    records = [fetch_material(material, token, checked_on) for material in materials]
+    records = [fetch_material(material, token) for material in materials]
     updated = replace_regions(source, [render_cards(records), render_recent(records)])
     if updated != source:
         write_atomic(index_path, updated)
@@ -293,7 +289,7 @@ def main():
         if record["repository"]:
             print(f"{record['name']}\t{record['pushed_on']}\t{record['summary']}")
         else:
-            print(f"{record['name']}\t{PREPARING}")
+            print(record["name"])
     return 0
 
 
