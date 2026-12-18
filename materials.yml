@@ -19,18 +19,18 @@ materials:
     description: "設計文書を7文書で整理・管理する教材です。"
 
   - name: "判断特化型AIサンプル（作成中）"
-    repository: "t-oikawa-sendai/jev-news-selector"
+    repository: "OSLIB21-materials/jev-news-selector-student"
     level: 1
     description: "ニュース記事の指導での有用度や対象レベルを判定する仕組みを設計しています。"
     status: "設計段階（Draft）で、実装は未開始です。"
 
   - name: "DokoTsubu Version3"
-    repository: "t-oikawa-sendai/dokoTsubu-platform"
+    repository: "OSLIB21-materials/dokoTsubu-platform-student"
     level: 1
     description: "JavaとSpring Bootで、ユーザー登録、ログイン、投稿・検索・編集・削除、Geminiによるコメント生成を学べるWebアプリです。"
 
   - name: "楽譜リーダー（Prototype）"
-    repository: "t-oikawa-sendai/score-reader"
+    repository: "OSLIB21-materials/score-reader-student"
     level: 1
     description: "MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツールです。"
     status: "現行Prototypeのコードは凍結中です。設計文書の検証・更新を継続しています。"
