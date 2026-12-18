@@ -21,28 +21,28 @@ title: 教材案内
 </article>
 <article class="material-card material-card--level-1">
 <div class="material-heading">
-<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/jev-news-selector">判断特化型AIサンプル（作成中）</a></h3>
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/jev-news-selector-student">判断特化型AIサンプル（作成中）</a></h3>
 <span class="level-badge level-badge--1">Level 1</span>
 </div>
 <p class="material-description">ニュース記事の指導での有用度や対象レベルを判定する仕組みを設計しています。</p>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-17。docs: distribute AGENTS 1.14 Draft</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-18。docs: distribute AGENTS 1.14 Draft</span></div>
 <div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">設計段階（Draft）で、実装は未開始です。</span></div>
 </article>
 <article class="material-card material-card--level-1">
 <div class="material-heading">
-<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/dokoTsubu-platform">DokoTsubu Version3</a></h3>
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/dokoTsubu-platform-student">DokoTsubu Version3</a></h3>
 <span class="level-badge level-badge--1">Level 1</span>
 </div>
 <p class="material-description">JavaとSpring Bootで、ユーザー登録、ログイン、投稿・検索・編集・削除、Geminiによるコメント生成を学べるWebアプリです。</p>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-17。docs: distribute AGENTS 1.14 Draft</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-18。docs: distribute AGENTS 1.14 Draft</span></div>
 </article>
 <article class="material-card material-card--level-1">
 <div class="material-heading">
-<h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/score-reader">楽譜リーダー（Prototype）</a></h3>
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/score-reader-student">楽譜リーダー（Prototype）</a></h3>
 <span class="level-badge level-badge--1">Level 1</span>
 </div>
 <p class="material-description">MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツールです。</p>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-11-01。Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-18。Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></div>
 <div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">現行Prototypeのコードは凍結中です。設計文書の検証・更新を継続しています。</span></div>
 </article>
 <article class="material-card material-card--level-2">
