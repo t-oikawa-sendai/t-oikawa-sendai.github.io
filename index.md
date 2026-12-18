@@ -11,48 +11,54 @@ title: 教材案内
 
 <!-- AUTO:START -->
 <div class="material-grid">
-<article class="material-card">
+<article class="material-card material-card--level-1">
+<div class="material-heading">
 <h3 class="material-title"><a href="https://github.com/OSLIB21-materials/ai-setup-materials-student">AI活用入門</a></h3>
+<span class="level-badge level-badge--1">Level 1</span>
+</div>
 <p class="material-description">AIの基礎的な理解と使用する上での注意点の説明、AIの動作を制御するPersonaのサンプルの提供</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Private（2026-12-17確認）。閲覧には権限が必要です。</span></div>
 <div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-16。Sync selected student materials from source main</span></div>
 </article>
-<article class="material-card">
-<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/design-document-templates-student">設計文書管理入門</a></h3>
-<p class="material-description">設計文書を7文書で整理・管理する教材です。</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Private（2026-12-17確認）。閲覧には権限が必要です。</span></div>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。Sync selected student materials from source main</span></div>
-</article>
-<article class="material-card">
+<article class="material-card material-card--level-1">
+<div class="material-heading">
 <h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/jev-news-selector">判断特化型AIサンプル（作成中）</a></h3>
+<span class="level-badge level-badge--1">Level 1</span>
+</div>
 <p class="material-description">ニュース記事の指導での有用度や対象レベルを判定する仕組みを設計しています。</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。docs: distribute AGENTS 1.13 Draft</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-17。docs: distribute AGENTS 1.14 Draft</span></div>
 <div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">設計段階（Draft）で、実装は未開始です。</span></div>
 </article>
-<article class="material-card">
+<article class="material-card material-card--level-1">
+<div class="material-heading">
 <h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/dokoTsubu-platform">DokoTsubu Version3</a></h3>
+<span class="level-badge level-badge--1">Level 1</span>
+</div>
 <p class="material-description">JavaとSpring Bootで、ユーザー登録、ログイン、投稿・検索・編集・削除、Geminiによるコメント生成を学べるWebアプリです。</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。docs: distribute AGENTS 1.13 Draft</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-17。docs: distribute AGENTS 1.14 Draft</span></div>
 </article>
-<article class="material-card">
+<article class="material-card material-card--level-1">
+<div class="material-heading">
 <h3 class="material-title"><a href="https://github.com/t-oikawa-sendai/score-reader">楽譜リーダー（Prototype）</a></h3>
+<span class="level-badge level-badge--1">Level 1</span>
+</div>
 <p class="material-description">MusicXMLの構造的な異常や要確認箇所を調べる試作中のCLIツールです。</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-public">一般公開</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">Public（2026-12-17確認）。誰でも閲覧できます。</span></div>
 <div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-11-01。Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></div>
 <div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">現行Prototypeのコードは凍結中です。設計文書の検証・更新を継続しています。</span></div>
 </article>
-<article class="material-card">
+<article class="material-card material-card--level-2">
+<div class="material-heading">
+<h3 class="material-title"><a href="https://github.com/OSLIB21-materials/design-document-templates-student">設計文書管理入門</a></h3>
+<span class="level-badge level-badge--2">Level 2</span>
+</div>
+<p class="material-description">設計文書を7文書で整理・管理する教材です。</p>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-15。Sync selected student materials from source main</span></div>
+</article>
+<article class="material-card material-card--level-3">
+<div class="material-heading">
 <h3 class="material-title">責務分離AI運用アーキテクチャ（SRA）</h3>
+<span class="level-badge level-badge--3">Level 3</span>
+</div>
 <p class="material-description">AIごとに責務を分離し、管理文書と引き継ぎで運用する設計と実例を、学習用に一般化したサンプルです。</p>
-<div class="fact fact-policy"><span class="fact-label">公開方針</span><span class="badge badge-limited">受講生限定</span></div>
-<div class="fact"><span class="fact-label">閲覧状態</span><span class="fact-value">配布用リポジトリを準備中です</span></div>
 <div class="fact"><span class="fact-label">制作状況</span><span class="fact-value">現在作成中です</span></div>
 </article>
 </div>
@@ -69,10 +75,10 @@ title: 教材案内
 
 <!-- AUTO:START -->
 <ul class="recent-list">
+<li class="recent-item"><span class="recent-date">2026-12-17</span><span class="recent-name">判断特化型AIサンプル（作成中）</span><span class="recent-summary">docs: distribute AGENTS 1.14 Draft</span></li>
+<li class="recent-item"><span class="recent-date">2026-12-17</span><span class="recent-name">DokoTsubu Version3</span><span class="recent-summary">docs: distribute AGENTS 1.14 Draft</span></li>
 <li class="recent-item"><span class="recent-date">2026-12-16</span><span class="recent-name">AI活用入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
 <li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">設計文書管理入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
-<li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">判断特化型AIサンプル（作成中）</span><span class="recent-summary">docs: distribute AGENTS 1.13 Draft</span></li>
-<li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">DokoTsubu Version3</span><span class="recent-summary">docs: distribute AGENTS 1.13 Draft</span></li>
 <li class="recent-item"><span class="recent-date">2026-11-01</span><span class="recent-name">楽譜リーダー（Prototype）</span><span class="recent-summary">Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></li>
 </ul>
 <!-- AUTO:END -->
