@@ -17,7 +17,7 @@ title: 教材案内
 <span class="level-badge level-badge--1">Level 1</span>
 </div>
 <p class="material-description">AIの基礎的な理解と使用する上での注意点の説明、AIの動作を制御するPersonaのサンプルの提供</p>
-<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-16。Sync selected student materials from source main</span></div>
+<div class="fact"><span class="fact-label">更新</span><span class="fact-value">2026-12-23。Sync selected student materials from source main</span></div>
 </article>
 <article class="material-card material-card--level-1">
 <div class="material-heading">
@@ -75,9 +75,9 @@ title: 教材案内
 
 <!-- AUTO:START -->
 <ul class="recent-list">
+<li class="recent-item"><span class="recent-date">2026-12-23</span><span class="recent-name">AI活用入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
 <li class="recent-item"><span class="recent-date">2026-12-17</span><span class="recent-name">判断特化型AIサンプル（作成中）</span><span class="recent-summary">docs: distribute AGENTS 1.14 Draft</span></li>
 <li class="recent-item"><span class="recent-date">2026-12-17</span><span class="recent-name">DokoTsubu Version3</span><span class="recent-summary">docs: distribute AGENTS 1.14 Draft</span></li>
-<li class="recent-item"><span class="recent-date">2026-12-16</span><span class="recent-name">AI活用入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
 <li class="recent-item"><span class="recent-date">2026-12-15</span><span class="recent-name">設計文書管理入門</span><span class="recent-summary">Sync selected student materials from source main</span></li>
 <li class="recent-item"><span class="recent-date">2026-11-01</span><span class="recent-name">楽譜リーダー（Prototype）</span><span class="recent-summary">Implement approved two-input MusicXML comparison with reusable acceptance fixtures</span></li>
 </ul>
